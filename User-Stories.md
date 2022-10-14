@@ -41,7 +41,7 @@
 - See my post disappear off the page so that I know it's been deleted
 - Never see the post on the site again
 
-##2. Comments
+## 2. Comments
 
 ### Create
 - As the user when scrolling through the feed you will be able to comment on individual posts 
@@ -78,7 +78,7 @@
 - Click a button on the post associated to the comment to delete the comment 
 - Will only render a delete button if you are the owner of the comment or post
 
-### Likes
+## 3. Likes
 ### Create
 - As the user when scrolling through the feed you will be able to click a like button to like a post.
 
