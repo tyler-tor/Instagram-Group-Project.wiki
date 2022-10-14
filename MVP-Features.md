@@ -40,3 +40,40 @@
 - Cancel or confirm deletion
 - See my post disappear off the page so that I know it's been deleted
 - Never see the post on the site again
+
+##2. Comments
+
+### Create
+- As the user when scrolling through the feed you will be able to comment on individual posts 
+- Additionally you will be able to comment when a single post is selected
+#### Acceptance Criteria: I should be able to...
+- Select a text area under a post
+- Type desired comment into selected field 
+- Click a button to the right of the comment section 
+- Choose the picture/video that I want to comment on
+- Receive error messages if I type too many characters for my comment
+- Click a button that uploads my comment when I'm done
+- See my new comment after submitting on the given image
+
+### READ
+- You have to be logged in to see any comments on any posts
+#### Acceptance Criteria: I should be able to...
+- Go to my home page/feed and see the posts with all comments associated with them
+- Go to someone's post and see all comments in chronological order
+- See the comment with the username of the user that submitted the comment
+
+### UPDATE
+- As a logged in user, I want to update a post of mine so that I can correct any mistakes I've made.
+#### Acceptance Criteria: I should be able to...
+- Should only see a ability to update a comment that belongs to the logged in user
+- Receive error messages if I type too many characters
+- Click a button to cancel the edit if needed and take me back to the post page/home feed
+- Click a button that posts the update when I'm ready
+- See my updated post on the post page once the edit goes through
+
+### DELETE
+- As a logged in user, I want to be able to delete a post of mine.
+- As well the owner of the post can delete any comment on their post
+#### Acceptance Criteria: I should be able to...
+- Click a button on the post associated to the comment to delete the comment 
+- Will only render a delete button if you are the owner of the comment or post
