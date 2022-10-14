@@ -77,3 +77,6 @@
 #### Acceptance Criteria: I should be able to...
 - Click a button on the post associated to the comment to delete the comment 
 - Will only render a delete button if you are the owner of the comment or post
+
+### Likes
+
