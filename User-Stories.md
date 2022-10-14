@@ -49,6 +49,7 @@
 #### Acceptance Criteria: I should be able to...
 - Select a text area under a post
 - Type desired comment into selected field 
+- Should not be able to create the comment if nothing was changed/type, will not be able to click submit "greyed out"
 - Click a button to the right of the comment section 
 - Choose the picture/video that I want to comment on
 - Receive error messages if I type too many characters for my comment
@@ -66,6 +67,7 @@
 - As a logged in user, I want to update a post of mine so that I can correct any mistakes I've made.
 #### Acceptance Criteria: I should be able to...
 - Should only see a ability to update a comment that belongs to the logged in user
+- Should not be able to update the comment if nothing was changed/type, will not be able to click submit "greyed out"
 - Receive error messages if I type too many characters
 - Click a button to cancel the edit if needed and take me back to the post page/home feed
 - Click a button that posts the update when I'm ready
