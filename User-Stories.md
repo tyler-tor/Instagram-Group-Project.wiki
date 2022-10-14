@@ -81,9 +81,29 @@
 ## 3. Likes
 ### Create
 - As the user when scrolling through the feed you will be able to click a like button to like a post.
+- Heart icon fills with color  
 
 ### Read
 - The user will click a number next to the like button to see every other user who liked the post.
+- A post will display the number of likes it has received underneath the image.
 
 ### Delete
 - The user can click the like button again to dislike the post.
+- Heart removes fill on heart icon
+
+## 4. Followers
+
+### Create
+- Through the explore page, comments, or likes on other's posts, visit a new user's profile and click the follow button.
+- After hitting follow button, button transforms into following icon.
+
+### Read
+- On any profile, click on the followers or following to display all associated users.
+
+### Delete
+- The user can click the following button.
+- Clicking the button will render a modal to confirm your decision (unfollow, cancel).
+- Selecting unfollow will revert the original following button back to the unfollow state.
+- Cancel will close the modal
+
+
