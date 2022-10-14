@@ -79,4 +79,11 @@
 - Will only render a delete button if you are the owner of the comment or post
 
 ### Likes
+### Create
+- As the user when scrolling through the feed you will be able to click a like button to like a post.
 
+### Read
+- The user will click a number next to the like button to see every other user who liked the post.
+
+### Delete
+- The user can click the like button again to dislike the post.
