@@ -881,18 +881,19 @@ Delete an existing review.
     }
     ```
 ## Follow a user
-- Request
+- Request will use url params for followingUserId
 
   - Method: POST
   - URL: /users/:userId/following
   - Headers:
     - Content-Type: application/json
+
   - Body:
 
     ```json
     {
        "currentUserId" : 1
-       "followingUserId" : "2 (url params)"
+       "followingUserId" : 2
     } 
     ```
 - Successful Response
@@ -919,7 +920,7 @@ Delete an existing review.
     }
     ```
 ## Unfollow a user
-- Request
+- Request will use url params for followingUserId
 
   - Method: DELETE
   - URL: /users/:userId/following
@@ -929,7 +930,7 @@ Delete an existing review.
     ```json
     {
        "currentUserId" : 1
-       "followingUserId" : 2 (url params)
+       "followingUserId" : 2
     } 
     ```
   - Successful Response
