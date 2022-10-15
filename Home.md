@@ -51,7 +51,7 @@ Returns all the posts owned (created) by the current user.
 - Request
 
   - Method: Get
-  - URL: /:username
+  - URL: /me
   - Body: none
 
 - Successful Response
@@ -73,8 +73,8 @@ Returns all the posts owned (created) by the current user.
           "id": 1,
           "userId": 1,
           "likes": 0,
-          "commentCount: 2,
-          "imageUrl": 'thisphoto.com'
+          "commentCount": 2,
+          "imageUrl": "thisphoto.com"
         }
       ]
     }
@@ -89,7 +89,7 @@ information.
 - Request
 
   - Method: Post
-  - URL: /login
+  - URL: /users/login
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -160,7 +160,7 @@ user's information.
 - Request
 
   - Method: Post
-  - URL: /signup
+  - URL: /users/signup
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -239,7 +239,7 @@ Returns all the posts.
 - Request
 
   - Method: Get
-  - URL: /
+  - URL: /me/following
   - Body: none
 
 - Successful Response
@@ -326,44 +326,29 @@ Creates and returns a new spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
+        "imageUrl": "Image Url is required",
+        "caption": "Caption is required"
       }
     }
     ```
 
 ## Edit a Post
 
-Updates and returns an existing spot.
+Updates and returns an existing post.
 
 - Require Authentication: true
-- Require proper authorization: Spot must belong to the current user
+- Require proper authorization: Post must belong to the current user
 - Request
 
   - Method: Put
-  - URL: /spots/:spotId
+  - URL: /posts/:postId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
+      "caption": "Image 2 caption"
     }
     ```
 
@@ -376,19 +361,8 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "imageUrl": "thisimage.com",
+      "caption": "image 2 caption"
     }
     ```
 
@@ -404,20 +378,12 @@ Updates and returns an existing spot.
       "message": "Validation Error",
       "statusCode": 400,
       "errors": {
-        "address": "Street address is required",
-        "city": "City is required",
-        "state": "State is required",
-        "country": "Country is required",
-        "lat": "Latitude is not valid",
-        "lng": "Longitude is not valid",
-        "name": "Name must be less than 50 characters",
-        "description": "Description is required",
-        "price": "Price per day is required"
+        "caption": "Caption is required"
       }
     }
     ```
 
-- Error response: Couldn't find a Spot with the specified id
+- Error response: Couldn't find a Post with the specified id
 
   - Status Code: 404
   - Headers:
@@ -426,21 +392,21 @@ Updates and returns an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
 
 ## Delete a Post
 
-Deletes an existing spot.
+Deletes an existing post.
 
 - Require Authentication: true
-- Require proper authorization: Spot must belong to the current user
+- Require proper authorization: Post must belong to the current user
 - Request
 
   - Method: Delete
-  - URL: /spots/:spotId
+  - URL: /posts/:postId
   - Body: none
 
 - Successful Response
@@ -457,7 +423,7 @@ Deletes an existing spot.
     }
     ```
 
-- Error response: Couldn't find a Spot with the specified id
+- Error response: Couldn't find a Post with the specified id
 
   - Status Code: 404
   - Headers:
@@ -466,7 +432,7 @@ Deletes an existing spot.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
