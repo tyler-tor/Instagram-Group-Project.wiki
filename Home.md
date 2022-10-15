@@ -45,12 +45,13 @@ correct role(s) or permission(s).
 ## Get the Current User (Going to Profile Page)
 
 Returns the information about the current user that is logged in.
+Returns all the posts owned (created) by the current user.
 
 - Require Authentication: true
 - Request
 
   - Method: Get
-  - URL: /users/me
+  - URL: /:username
   - Body: none
 
 - Successful Response
@@ -65,7 +66,17 @@ Returns the information about the current user that is logged in.
       "id": 1,
       "firstName": "John",
       "lastName": "Smith",
-      "email": "john.smith@gmail.com"
+      "username": "jsmith",
+      "email": "john.smith@gmail.com",
+      "Posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "likes": 0,
+          "commentCount: 2,
+          "imageUrl": 'thisphoto.com'
+        }
+      ]
     }
     ```
 
@@ -78,14 +89,14 @@ information.
 - Request
 
   - Method: Post
-  - URL: /users/login
+  - URL: /login
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "email": "john.smith@gmail.com",
+      "credential (email/username)": "john.smith@gmail.com",
       "password": "secret password"
     }
     ```
@@ -102,6 +113,7 @@ information.
       "id": 1,
       "firstName": "John",
       "lastName": "Smith",
+      "username": "jsmith",
       "email": "john.smith@gmail.com",
       "token": ""
     }
@@ -133,7 +145,7 @@ information.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "email": "Email is required",
+        "Credential": "Credential is required",
         "password": "Password is required"
       }
     }
@@ -148,7 +160,7 @@ user's information.
 - Request
 
   - Method: Post
-  - URL: /users/signup
+  - URL: /signup
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -157,6 +169,7 @@ user's information.
     {
       "firstName": "John",
       "lastName": "Smith",
+      "username": "jsmith",
       "email": "john.smith@gmail.com",
       "password": "secret password"
     }
@@ -174,6 +187,7 @@ user's information.
       "id": 1,
       "firstName": "John",
       "lastName": "Smith",
+      "username": "jsmith",
       "email": "john.smith@gmail.com",
       "token": ""
     }
@@ -208,22 +222,24 @@ user's information.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "email": "Invalid email",
+        "credential": "Invalid credential",
         "firstName": "First Name is required",
         "lastName": "Last Name is required"
       }
     }
     ```
 
-## Get all Posts from Followers
+## Get all Posts from Following
 
-Returns all the spots.
+Returns all the posts.
 
-- Require Authentication: false
+
+- Require Authentication: True
+- Redirect to login page if authentication is false
 - Request
 
   - Method: Get
-  - URL: /spots
+  - URL: /
   - Body: none
 
 - Successful Response
@@ -235,63 +251,22 @@ Returns all the spots.
 
     ```json
     {
-      "Spots": [
+      "Posts": [
         {
           "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
+          "userId": 1,
+          "imageUrl": 'thisphoto.com',
+          "caption": "Post by user 1",
+          "likes": 0
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
-        }
-      ]
-    }
-    ```
-
-## Get all Posts owned by the Current User
-
-Returns all the spots owned (created) by the current user.
-
-- Require Authentication: true
-- Request
-
-  - Method: Get
-  - URL: /spots/me
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "Spots": [
-        {
-          "id": 1,
-          "ownerId": 1,
-          "address": "123 Disney Lane",
-          "city": "San Francisco",
-          "state": "California",
-          "country": "United States of America",
-          "lat": 37.7645358,
-          "lng": -122.4730327,
-          "name": "App Academy",
-          "description": "Place where web developers are created",
-          "price": 123,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
-          "previewImage": "image url"
+          "Comments": [
+             {
+              "userId": 1,
+              "username": "jsmith",
+              "body": "this comment for image 1"
+            }
+          ]
         }
       ]
     }
@@ -305,23 +280,16 @@ Creates and returns a new spot.
 - Request
 
   - Method: Post
-  - URL: /spots
+  - URL: /posts
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
-    {
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123
-    }
+        {
+          "imageUrl": 'thisphoto.com',
+          "caption": "Post by user 1"
+        }
     ```
 
 - Successful Response
@@ -333,19 +301,16 @@ Creates and returns a new spot.
 
     ```json
     {
-      "id": 1,
-      "ownerId": 1,
-      "address": "123 Disney Lane",
-      "city": "San Francisco",
-      "state": "California",
-      "country": "United States of America",
-      "lat": 37.7645358,
-      "lng": -122.4730327,
-      "name": "App Academy",
-      "description": "Place where web developers are created",
-      "price": 123,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "Posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "imageUrl": 'thisphoto.com',
+          "caption": "Post by user 1",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
