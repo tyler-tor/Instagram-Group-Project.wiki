@@ -701,9 +701,9 @@ Delete an existing review.
     {
        Users : [
                    {
-                     id: 1
-                     username: jsmith
-                     profilePic: imageurl
+                     "id": 1
+                     "username": jsmith
+                     "profilePic": imageurl
                    }
                ]
     }
@@ -734,8 +734,8 @@ Delete an existing review.
   - Body:    
     ```json
     {
-      userId: 1
-      postId: 2
+      "userId": 1
+      "postId": 2
     }
     ```
 - Successful Response
@@ -747,8 +747,8 @@ Delete an existing review.
 
     ```json
     {
-       userId: 1
-       postId: 2
+       "userId": 1
+       "postId": 2
     }
     ```
 - Error response: Couldn't find a post with the specified id
@@ -776,8 +776,8 @@ Delete an existing review.
   - Body:    
     ```json
     {
-      userId: 1
-      postId: 2
+      "userId": 1
+      "postId": 2
     }
     ```
 - Error response: Couldn't find a post with the specified id
@@ -818,9 +818,9 @@ Delete an existing review.
     {
        Users:[
                 {
-                   id: 2,
-                   username: jdoe
-                   profilePic: imageurl
+                   "id": 2,
+                   "username": "jdoe"
+                   "profilePic": "imageurl"
                 }
              ]
     } 
@@ -860,9 +860,9 @@ Delete an existing review.
     {
        Users:[
                 {
-                   id: 3,
-                   username: jsmith
-                   profilePic: imageurl
+                   "id" : 3,
+                   "username" : "jsmith"
+                   "profilePic" : "imageurl"
                 }
              ]
     } 
@@ -891,8 +891,8 @@ Delete an existing review.
 
     ```json
     {
-       currentUserId : 1
-       followingUserId: 2 (url params)
+       "currentUserId" : 1
+       "followingUserId" : "2 (url params)"
     } 
     ```
 - Successful Response
@@ -902,7 +902,7 @@ Delete an existing review.
 
     ```json
     {
-      message : followed user :userId
+      "message" : "followed user :userId"
     } 
     ```
 - Error response: Couldn't find a post with the specified id
@@ -928,8 +928,8 @@ Delete an existing review.
   - Body:
     ```json
     {
-       currentUserId : 1
-       followingUserId: 2 (url params)
+       "currentUserId" : 1
+       "followingUserId" : 2 (url params)
     } 
     ```
   - Successful Response
@@ -939,7 +939,7 @@ Delete an existing review.
 
     ```json
     {
-      message : unfollowed user :userId
+      "message" : "unfollowed user :userId"
     } 
     ```
 - Error response: Couldn't find a post with the specified id
