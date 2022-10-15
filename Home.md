@@ -255,7 +255,7 @@ Returns all the posts.
         {
           "id": 1,
           "userId": 1,
-          "imageUrl": 'thisphoto.com',
+          "imageUrl": "thisphoto.com",
           "caption": "Post by user 1",
           "likes": 0
           "createdAt": "2021-11-19 20:39:36",
@@ -287,7 +287,7 @@ Creates and returns a new spot.
 
     ```json
         {
-          "imageUrl": 'thisphoto.com',
+          "imageUrl": "thisphoto.com",
           "caption": "Post by user 1"
         }
     ```
@@ -305,7 +305,7 @@ Creates and returns a new spot.
         {
           "id": 1,
           "userId": 1,
-          "imageUrl": 'thisphoto.com',
+          "imageUrl": "thisphoto.com",
           "caption": "Post by user 1",
           "createdAt": "2021-11-19 20:39:36",
           "updatedAt": "2021-11-19 20:39:36"
@@ -460,8 +460,8 @@ Returns all the reviews that belong to a spot specified by id.
     {
       "Comments": [
         {
-          id: 1
-          body: "This is a comment"
+          "id" : 1
+          "body" : "This is a comment"
           "User": {
             "id": 1,
             "username": "jSmith",
@@ -699,11 +699,11 @@ Delete an existing review.
 
     ```json
     {
-       Users : [
+       "Users" : [
                    {
                      "id": 1
-                     "username": jsmith
-                     "profilePic": imageurl
+                     "username": "jsmith"
+                     "profilePic": "imageurl"
                    }
                ]
     }
