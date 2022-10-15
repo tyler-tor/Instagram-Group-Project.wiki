@@ -816,7 +816,7 @@ Delete an existing review.
 
     ```json
     {
-       Users:[
+       "Users":[
                 {
                    "id": 2,
                    "username": "jdoe"
@@ -858,7 +858,7 @@ Delete an existing review.
 
     ```json
     {
-       Users:[
+       "Users":[
                 {
                    "id" : 3,
                    "username" : "jsmith"
