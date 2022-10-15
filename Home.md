@@ -438,7 +438,7 @@ Deletes an existing post.
     ```
 
 
-## Get all Reviews by a Spot's id
+## Get all Comments by a Post's id
 
 Returns all the reviews that belong to a spot specified by id.
 
@@ -446,7 +446,7 @@ Returns all the reviews that belong to a spot specified by id.
 - Request
 
   - Method: Get
-  - URL: /spots/:spotId/reviews
+  - URL: /posts/:postId/comments
   - Body: none
 
 - Successful Response
@@ -458,27 +458,20 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "Reviews": [
+      "Comments": [
         {
-          "id": 1,
-          "userId": 1,
-          "spotId": 1,
-          "review": "This was an awesome spot!",
-          "stars": 5,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          id: 1
+          body: "This is a comment"
           "User": {
             "id": 1,
-            "firstName": "John",
-            "lastName": "Smith"
-          },
-          "images": ["image url"]
+            "username": "jSmith",
+          }
         }
       ]
     }
     ```
 
-- Error response: Couldn't find a Spot with the specified id
+- Error response: Couldn't find a Post with the specified id
 
   - Status Code: 404
   - Headers:
@@ -487,28 +480,27 @@ Returns all the reviews that belong to a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Create a Review for a Spot based on the Spot's id
+## Create a Comment for a Post based on the Post's id
 
-Create and return a new review for a spot specified by id.
+Create and return a new comment for a spot specified by id.
 
 - Require Authentication: true
 - Request
 
   - Method: Post
-  - URL: /spots/:spotId/reviews
+  - URL: /posts/:postId/comments
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5
+      "body": "This was an awesome post!",
     }
     ```
 
@@ -523,9 +515,8 @@ Create and return a new review for a spot specified by id.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "postId": 1,
+      "body": "This was an awesome spot!",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
@@ -543,13 +534,12 @@ Create and return a new review for a spot specified by id.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5"
+        "body": "Comment text is required",
       }
     }
     ```
 
-- Error response: Couldn't find a Spot with the specified id
+- Error response: Couldn't find a Post with the specified id
 
   - Status Code: 404
   - Headers:
@@ -558,43 +548,30 @@ Create and return a new review for a spot specified by id.
 
     ```json
     {
-      "message": "Spot couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
+
     ```
 
-- Error response: Review from the current user already exists for the Spot
 
-  - Status Code: 403
-  - Headers:
-    - Content-Type: application/json
-  - Body:
+## Edit a Comment
 
-    ```json
-    {
-      "message": "User already has a review for this spot",
-      "statusCode": 403
-    }
-    ```
-
-## Edit a Review
-
-Update and return an existing review.
+Update and return an existing comment.
 
 - Require Authentication: true
-- Require proper authorization: Review must belong to the current user
+- Require proper authorization: Comment must belong to the current user
 - Request
 
   - Method: Put
-  - URL: spots/:spotId/reviews/:reviewId
+  - URL: posts/:postId/comments/:commentId
   - Headers:
     - Content-Type: application/json
   - Body:
 
     ```json
     {
-      "review": "This was an awesome spot!",
-      "stars": 5
+      "comment": "This is still an awesome spot!",
     }
     ```
 
@@ -609,11 +586,10 @@ Update and return an existing review.
     {
       "id": 1,
       "userId": 1,
-      "spotId": 1,
-      "review": "This was an awesome spot!",
-      "stars": 5,
+      "postId": 1,
+      "body": "This is still an awesome spot!",
       "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 10:06:40"
+      "updatedAt": "2021-11-19 20:39:36"
     }
     ```
 
@@ -629,13 +605,12 @@ Update and return an existing review.
       "message": "Validation error",
       "statusCode": 400,
       "errors": {
-        "review": "Review text is required",
-        "stars": "Stars must be an integer from 1 to 5"
+        "body": "Review text is required",
       }
     }
     ```
 
-- Error response: Couldn't find a Review with the specified id
+- Error response: Couldn't find a comment with the specified id
 
   - Status Code: 404
   - Headers:
@@ -644,12 +619,12 @@ Update and return an existing review.
 
     ```json
     {
-      "message": "Review couldn't be found",
+      "message": "Comment couldn't be found",
       "statusCode": 404
     }
     ```
 
-## Delete a Review
+## Delete a Comment
 
 Delete an existing review.
 
@@ -658,7 +633,7 @@ Delete an existing review.
 - Request
 
   - Method: Delete
-  - URL: /spots/:spotId/reviews/:reviewId
+  - URL: /posts/:postId/comments/:commentId
   - Body: none
 
 - Successful Response
@@ -675,7 +650,7 @@ Delete an existing review.
     }
     ```
 
-- Error response: Couldn't find a Review with the specified id
+- Error response: Couldn't find a comment with the specified id
 
   - Status Code: 404
   - Headers:
@@ -684,40 +659,12 @@ Delete an existing review.
 
     ```json
     {
-      "message": "Review couldn't be found",
+      "message": "Comment couldn't be found",
       "statusCode": 404
     }
     ```
 
-
-## Delete an Image
-
-Delete an existing image.
-
-- Require Authentication: true
-- Require proper authorization: Image must belong to the current user through
-  the image's imageableId and imageableType
-- Request
-
-  - Method: Delete
-  - URL: images/:imageId
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Successfully deleted",
-      "statusCode": 200
-    }
-    ```
-
-- Error response: Couldn't find an Image with the specified id
+- Error response: Couldn't find a post with the specified id
 
   - Status Code: 404
   - Headers:
@@ -726,7 +673,9 @@ Delete an existing image.
 
     ```json
     {
-      "message": "Image couldn't be found",
+      "message": "Post couldn't be found",
       "statusCode": 404
     }
     ```
+
+
