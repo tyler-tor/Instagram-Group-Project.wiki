@@ -239,7 +239,7 @@ Returns all the posts.
 - Request
 
   - Method: Get
-  - URL: /me/following
+  - URL: /me/posts/following
   - Body: none
 
 - Successful Response
@@ -678,4 +678,280 @@ Delete an existing review.
     }
     ```
 
+## Likes
 
+## Get all users that liked post
+- Require Authentication: true
+
+- Request
+
+  - Method: GET
+  - URL: /posts/:postId/likes
+  - Headers:
+    - Content-Type: application/json
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       Users : [
+                   {
+                     id: 1
+                     username: jsmith
+                     profilePic: imageurl
+                   }
+               ]
+    }
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Post couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Like a post
+- Require Authentication: true
+
+- Request
+
+  - Method: Post
+  - URL: /posts/:postId/likes
+  - Headers:
+    - Content-Type: application/json
+  - Body:    
+    ```json
+    {
+      userId: 1
+      postId: 2
+    }
+    ```
+- Successful Response
+
+  - Status Code: 201
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       userId: 1
+       postId: 2
+    }
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Post couldn't be found",
+      "statusCode": 404
+    }
+    ```
+## Unlike a post
+- Require Authentication: true
+
+- Request
+
+  - Method: DELETE
+  - URL: /posts/:postId/likes
+  - Headers:
+    - Content-Type: application/json
+  - Body:    
+    ```json
+    {
+      userId: 1
+      postId: 2
+    }
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Post couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Follows
+
+## Get users followers
+- Require Authentication: true
+
+- Request
+
+  - Method: GET
+  - URL: /users/:userId/followers
+  - Headers:
+    - Content-Type: application/json
+
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       Users:[
+                {
+                   id: 2,
+                   username: jdoe
+                   profilePic: imageurl
+                }
+             ]
+    } 
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "user couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+## Get users that current user is following
+- Require Authentication: true
+
+- Request
+
+  - Method: GET
+  - URL: /users/:userId/following
+  - Headers:
+    - Content-Type: application/json
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       Users:[
+                {
+                   id: 3,
+                   username: jsmith
+                   profilePic: imageurl
+                }
+             ]
+    } 
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "user couldn't be found",
+      "statusCode": 404
+    }
+    ```
+## Follow a user
+- Request
+
+  - Method: POST
+  - URL: /users/:userId/following
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+       currentUserId : 1
+       followingUserId: 2 (url params)
+    } 
+    ```
+- Successful Response
+
+  - Status Code: 201
+  - Body:
+
+    ```json
+    {
+      message : followed user :userId
+    } 
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "user couldn't be found",
+      "statusCode": 404
+    }
+    ```
+## Unfollow a user
+- Request
+
+  - Method: DELETE
+  - URL: /users/:userId/following
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+    ```json
+    {
+       currentUserId : 1
+       followingUserId: 2 (url params)
+    } 
+    ```
+  - Successful Response
+
+  - Status Code: 201
+  - Body:
+
+    ```json
+    {
+      message : unfollowed user :userId
+    } 
+    ```
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "user couldn't be found",
+      "statusCode": 404
+    }
+    ```
