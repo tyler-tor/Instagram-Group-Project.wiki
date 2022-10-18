@@ -1,35 +1,40 @@
 # Project Planning State Shape
 
-## State Shape will be a blueprint of how your state will look like during certain moments of your applications life cycle
-- This should be used to map out when exactly you will need certain data/information so that you will not unnecessarily update state and bog down your application
-- Try to think about the most efficient way and times to update your state.
-
-### below is an example of small example of logging/clicking on a server for a discord application
-
 # Slices of State
 
 ## Home Page, non logged in user
 * state: {
 >* session: {}
->* servers: {}
->* currentServer: {}
->* dmRooms: {}
+>* posts: {}
+>* comments: {}
+>* users: {}
+>* currentProfile: {}
 * }
 
 ## After Logging In
 * state: {
 >* session: { user: {userId: int, username: string, profilePicture: string}}
->* servers: { serverId : { serverId : int, serverName : string, serverPicture : string }, serverId: { serverId : int, serverName : string, serverPicture : string }, serverId: { serverId : int, serverName : string, serverPicture : string } }
->* currentServer: {}
->* dmRooms: { dmRoomId: { dmRoomId:int, dmRoomMembers: [] }, { dmRoomId: { dmRoomId : int, dmRoomMembers : [] }, { dmRoomId : { dmRoomId : int, dmRoomMembers : [] } }
+>* posts: { postId: { image: url, caption: string, likes: int }, postId: { image: url, caption: string, likes: int }, postId: { image: url, caption: string, likes: int } }
+>* users: {userId: {userId: int, username: string, profilePicture: string}, userId: {userId: int, username: string, profilePicture: string}, userId: {userId: int, username: string, profilePicture: string}}
+>* comments: { commentId: { userId: int , username: string, body: string }, commentId: { userId: int,  username: string, body : string }, commentId: { userId: int, username: string, body: string } }
 * }
 
 
-# Clicking on a server
+# Clicking on a post in a profile
 
 * state: {
 >* session: { user: {userId: int, username: string, profilePicture: string}}
->* servers: {serverId: {serverId: int, serverName: string, serverPicture: string}, serverId: {serverId: int, serverName: string, serverPicture: string}, serverId: {serverId: int, serverName: string, serverPicture: string} }
->* currentServer: { serverId: { serverId : int, serverName: string, serverPicture : string, serverChannels : { channelId : { channelId : int, channelName : string }, channelId: { channelId: int, channelName : string } }, serverMembers : {membersObj}, currentChannel : { channelId : { channelObj } }
->* dmRooms: {dmRoomId: {dmRoomId:int, dmRoomMembers: []}, {dmRoomId: {dmRoomId:int, dmRoomMembers: []}, {dmRoomId: {dmRoomId:int, dmRoomMembers: []}}
+>* posts: { postId: { image: url, caption: string, likes: int }, postId: { image: url, caption: string, likes: int }, postId: { image: url, caption: string, likes: int } }
+>* users: {userId: {userId: int, username: string, profilePicture: string}, userId: {userId: int, username: string, profilePicture: string}, userId: {userId: int, username: string, profilePicture: string}}
+>* comments: { commentId: { userId: int , username: string, body: string }, commentId: { userId: int,  username: string, body : string }, commentId: { userId: int, username: string, body: string } }
 * }
+
+# Clicking on a username for profile
+
+* state: {
+>* session: { user: {userId: int, username: string, profilePicture: string}}
+>* posts: { postId: { image: url, caption: string, likes: int }, postId: { image: url, caption: string, likes: int }, postId: { image: url, caption: string, likes: int } }
+>* users: {userId: {userId: int, username: string, profilePicture: string}, userId: {userId: int, username: string, profilePicture: string}, userId: {userId: int, username: string, profilePicture: string}}
+>* comments: { commentId: { userId: int , username: string, body: string }, commentId: { userId: int,  username: string, body : string }, commentId: { userId: int, username: string, body: string } }
+* }
+>* currentProfile: { user: {userId: int, username: string, profilePicture: string}}
