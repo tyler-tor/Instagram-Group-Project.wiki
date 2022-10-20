@@ -311,7 +311,7 @@ Returns all the posts.
 
 ## Create a Post
 
-Creates and returns a new spot.
+Creates and returns a new post.
 
 - Require Authentication: true
 - Request
@@ -477,7 +477,7 @@ Deletes an existing post.
 
 ## Get all Comments by a Post's id
 
-Returns all the reviews that belong to a spot specified by id.
+Returns all the reviews that belong to a post specified by id.
 
 - Require Authentication: false
 - Request
@@ -524,7 +524,7 @@ Returns all the reviews that belong to a spot specified by id.
 
 ## Create a Comment for a Post based on the Post's id
 
-Create and return a new comment for a spot specified by id.
+Create and return a new comment for a post specified by id.
 
 - Require Authentication: true
 - Request
@@ -608,7 +608,7 @@ Update and return an existing comment.
 
     ```json
     {
-      "comment": "This is still an awesome spot!",
+      "comment": "This is still an awesome post!",
     }
     ```
 
