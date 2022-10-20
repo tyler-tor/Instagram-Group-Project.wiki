@@ -553,7 +553,7 @@ Create and return a new comment for a post specified by id.
       "id": 1,
       "userId": 1,
       "postId": 1,
-      "body": "This was an awesome spot!",
+      "body": "This was an awesome post!",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
