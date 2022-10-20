@@ -624,7 +624,7 @@ Update and return an existing comment.
       "id": 1,
       "userId": 1,
       "postId": 1,
-      "body": "This is still an awesome spot!",
+      "body": "This is still an awesome post!",
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36"
     }
