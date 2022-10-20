@@ -80,6 +80,43 @@ Returns all the posts owned (created) by the current user.
     }
     ```
 
+## Get all posts by all users
+
+Returns all the posts by all users. Ability to follow any user and like any post here
+
+- Require Authentication: true
+- Request
+
+  - Method: Get
+  - URL: /
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "firstName": "John",
+      "lastName": "Smith",
+      "username": "jsmith",
+      "email": "john.smith@gmail.com",
+      "Posts": [
+        {
+          "id": 1,
+          "userId": 1,
+          "likes": 0,
+          "commentCount": 2,
+          "imageUrl": "thisphoto.com"
+        }
+      ]
+    }
+    ```
+
 ## Log In a User
 
 Logs in a current user with valid credentials and returns the current user's
